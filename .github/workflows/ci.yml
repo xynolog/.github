@@ -25,6 +25,24 @@ jobs:
     permissions:
       issues: write
 
+  # The labels workflow sets the labels .github/labels.yml lists, which it
+  # cannot read itself.
+  labels-file:
+    name: The labels workflow sets the labels the labels file lists
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          sparse-checkout: .github
+      - run: |
+          listed="$(yq '.[] | .name + "|" + .color + "|" + .description' .github/labels.yml)"
+          set="$(yq '.jobs.labels.steps[0].env.LABELS' .github/workflows/labels.yml | sed '/^$/d')"
+          if [ "$listed" != "$set" ]; then
+            echo "The labels workflow's LABELS differ from .github/labels.yml (< file, > workflow):" >&2
+            diff <(echo "$listed") <(echo "$set") >&2
+            exit 1
+          fi
+
   scripts:
     name: The scripts parse
     runs-on: ubuntu-latest
@@ -45,7 +63,7 @@ jobs:
   gate:
     name: CI Gate
     if: always()
-    needs: [dco, labels, scripts]
+    needs: [dco, labels, labels-file, scripts]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7.0.1

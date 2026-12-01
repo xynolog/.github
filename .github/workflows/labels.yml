@@ -1,8 +1,9 @@
 name: Labels
 
-# The labels every xynolog repository has, and no others. On a push to the
-# repository's main this sets each one's colour and description, and deletes
-# every label not in the list, GitHub's defaults and Dependabot's included.
+# The labels every xynolog repository has, and no others (.github/labels.yml).
+# On a push to the repository's main this sets each one's colour and
+# description, and deletes every label not in the list, GitHub's defaults and
+# Dependabot's included.
 # A repository's CI calls it, pinned by commit, from a job its CI Gate waits
 # for; on any other event the job is skipped, which CI Gate passes:
 #
@@ -27,7 +28,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-          # name|colour|description, one label a line.
+          # name|colour|description, one label a line: .github/labels.yml's,
+          # which a called workflow cannot read at its caller's pin. This
+          # repository's CI fails when the two differ.
           LABELS: |
             bug|d73a4a|Something does not work as it should
             enhancement|a2eeef|A new feature or a better way
