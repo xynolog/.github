@@ -1,0 +1,34 @@
+# The labels every xynolog repository has, and no others. A pull request or
+# issue takes its labels from this list.
+#
+# workflows/labels.yml sets them on each repository whose CI calls it, and
+# deletes every other. It holds them as its LABELS, which CI holds to this
+# file: a called workflow cannot read a file of its own repository at the
+# commit its caller pins.
+- name: bug
+  color: d73a4a
+  description: Something does not work as it should
+- name: enhancement
+  color: a2eeef
+  description: A new feature or a better way
+- name: documentation
+  color: 0075ca
+  description: Documentation only
+- name: dependencies
+  color: 0366d6
+  description: A dependency's version moves
+- name: security
+  color: b60205
+  description: A vulnerability, or hardening against one
+- name: refactor
+  color: fbca04
+  description: Structure changes, behaviour does not
+- name: ci
+  color: 1d76db
+  description: CI, workflows and repository automation
+- name: codegen
+  color: 5319e7
+  description: The generator, or the code it writes
+- name: no-changelog
+  color: ededed
+  description: "Needs no changelog entry: nothing a consumer of a package sees changes"
