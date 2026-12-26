@@ -33,7 +33,7 @@ The [CLI's README](https://github.com/xynolog/cli#readme) covers the options.
 | [cli](https://github.com/xynolog/cli) | `xynolog`, which brings up a full local stack in one command |
 | [docs](https://github.com/xynolog/docs) | Guides for analysts, builders, operators, and contributors |
 | [homebrew-xynolog](https://github.com/xynolog/homebrew-xynolog) | The Homebrew tap |
-| [images](https://github.com/xynolog/images) | Xynolog service images and supporting code, including the Browser |
+| [images](https://github.com/xynolog/images) | The container images of Xynolog's services, and the code they are built from |
 | [kb-template](https://github.com/xynolog/kb-template) | A starter knowledge base for the Xynolog launcher |
 | [protocol](https://github.com/xynolog/protocol) | The wire contracts: OpenAPI definitions, registries, schemas, and a conformance kit any implementation can run |
 | [sdk](https://github.com/xynolog/sdk) | Client SDKs in nine languages: TypeScript, Python, Rust, Go, C#, Kotlin, Swift, Haskell and OCaml |
