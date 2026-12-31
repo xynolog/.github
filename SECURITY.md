@@ -25,5 +25,5 @@ Please allow reasonable time for a fix before any public disclosure.
 
 ## Security Documentation
 
-- [Authentication architecture (OAuth + JWT)](https://github.com/xynolog/images/blob/main/gateway/docs/AUTHENTICATION.md)
+- [Authentication architecture (OAuth + JWT)](https://github.com/Xynoros/images/blob/main/gateway/docs/AUTHENTICATION.md)
 - [Roles & access control (RBAC)](https://github.com/xynolog/protocol/blob/main/contract/RBAC.md)
