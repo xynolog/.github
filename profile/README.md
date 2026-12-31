@@ -4,6 +4,10 @@ An open-source, self-hostable knowledge platform for people and AI agents.
 Every annotation, link and generated resource belongs to a knowledge base's
 record, with its author and supporting sources preserved.
 
+**Xynolog** is the compact form used in code and package names; the longer
+Greek form is **Xynos Logos**, inspired by Heraclitus’ phrase for what is
+common or shared.
+
 **Build a shared understanding from the sources themselves.**
 
 ## Three organizations, three responsibilities
